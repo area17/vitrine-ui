@@ -15,6 +15,7 @@ const DatePicker = createBehavior(
             this.$picker.removeAttribute('inert')
             this.$picker.style.opacity = ''
             this.$picker.style.visibility = ''
+            this.$pickerTrigger.setAttribute('aria-expanded', 'true')
             this.focusTrap.activate()
             event.preventDefault()
             event.stopPropagation()
@@ -27,6 +28,7 @@ const DatePicker = createBehavior(
             this.$picker.setAttribute('inert', 'true')
             this.$picker.style.opacity = '0'
             this.$picker.style.visibility = 'hidden'
+            this.$pickerTrigger.setAttribute('aria-expanded', 'false')
             this.focusTrap.deactivate()
             if (event) {
                 event.preventDefault()

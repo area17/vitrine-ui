@@ -16,6 +16,8 @@
     <button class="flex items-center gap-8"
             data-DatePicker-trigger
             type="button"
+            aria-haspopup="dialog"
+            aria-expanded="false"
             style="visibility: hidden;">
         <x-vui-icon class="pointer-events-none inline-block"
                     name="calendar-24" />
