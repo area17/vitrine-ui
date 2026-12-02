@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-02-12
+
+### Updated
+
+- Carousel: the `swiper` peer dependency is now `^12.1.2` (was `11.x`). Swiper 6.5.1 to 12.1.1 are affected by a critical prototype pollution advisory (GHSA-hmx5-qpq5-p643). Apps must upgrade `swiper` to 12.1.2 or later (12.x keeps the same browser support as 11). The Carousel code is unchanged.
+- Dev tooling: `lint-staged` ~15.5.2 and lockfile updates for dependencies with known advisories (nothing that ships to consumers).
+
 ## [4.0.2] - 2026-02-12
 
 ### Fixed
