@@ -1,5 +1,4 @@
-<div data-behavior="Input FileUpload"
-     data-fileupload-size="{{ $fileSize }}"
+<div data-fileupload-size="{{ $fileSize }}"
      {{ $attributes->merge(['data-behavior' => $attributes->prepends('Input FileUpload')])->twMerge(Arr::toCssClasses(['m-form-upload', 's-disabled' => $disabled, 's-error' => $error, 's-readonly' => $readonly])) }}
      {{ $disabled ? 'inert' : '' }}>
 
@@ -20,6 +19,7 @@
                data-fileupload-input
                type="file"
                aria-describedby="{{ implode(' ', $ariaDescribedBy) }}"
+               @if ($error) aria-invalid="true" @endif
                @if ($id || $name) id="{{ $id ? $id : $name }}" @endif
                @if ($name) name="{{ $name }}" @endif
                @if ($fileSize) size="{{ $fileSize * 1024 * 1024 }}" @endif

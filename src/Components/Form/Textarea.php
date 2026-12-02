@@ -38,7 +38,7 @@ class Textarea extends VitrineComponent
     public function __construct(
         ?string $name = null,
         ?string $id = null,
-        string $value = '',
+        ?string $value = null,
         bool $disabled = false,
         bool $required = false,
         ?string $placeholder = null,

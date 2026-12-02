@@ -17,13 +17,15 @@
         <select class="{{ $ui('select', 'select') }}"
                 data-Input-input
                 aria-describedby="{{ implode(' ', $ariaDescribedBy) }}"
+                @if ($error) aria-invalid="true" @endif
+                {{-- `readonly` is not valid on a select --}}
+                @if ($readonly) aria-readonly="true" @endif
                 @if ($id || $name) id="{{ $id ? $id : $name }}" @endif
                 @if ($name) name="{{ $name }}" @endif
                 @if ($autocomplete) autocomplete="{{ $autocomplete }}" @endif
                 {{ $autofocus ? ' autofocus' : '' }}
                 {{ $disabled ? ' disabled' : '' }}
                 {{ $multiple ? ' multiple' : '' }}
-                {{ $readonly ? ' readonly' : '' }}
                 {{ $required ? ' required' : '' }}>
             @if ($placeholder)
                 <option value

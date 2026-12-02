@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- Forms : a control with an error is now `aria-invalid="true"` (input, textarea, select, upload; `Input.js` also sets and removes it when the validation state changes). Screen readers were not told the field was invalid.
+- Textarea : `maxlength` and `minlength` are rendered, from the textarea itself and from `form-field type="textarea"`. They were accepted and dropped. A `form-field` textarea with no `value` also no longer throws a `TypeError`.
+- Password : `error`, `hint` and `note` are forwarded to the field, so they render. The `aria-describedby` that pointed at ids that did not exist is removed (the field sets the right one).
+- Select : stop rendering `readonly`, which is not valid on a `select`. A readonly select now has `aria-readonly="true"`.
+- Upload : `data-behavior` was declared twice on the root. It is now rendered once.
 - Date range : the `from` and `to` inputs get the `data-DateRange-from` / `data-DateRange-to` attributes the behavior looks for. The date input did not render its `dataAttrs`, so `DateRange.js` threw at init. The date input renders them again (`dataAttrs` is a list of attribute names), and its picker now receives the `maxDate` (it was passed `minDate` twice).
 - Pagination : the numbered pagination page links showed the raw key `fe.pagination.page` as `aria-label`. The key (`Page :page`) is now defined in `en` and `fr`.
 - Image zoom : the listener added on the modal was removed with the wrong event name (`Modal:open` instead of `Modal:opened`), so it stayed attached after `destroy()`. Both now use the `customEvents` constant.

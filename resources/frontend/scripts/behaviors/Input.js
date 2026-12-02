@@ -10,6 +10,7 @@ const Input = createBehavior(
         resetErrorState() {
             this.$error.textContent = ''
             this.$error.style.display = 'none'
+            this.$input.removeAttribute('aria-invalid')
             this.$node.classList.remove(ERROR_CSS)
         },
         showErrorState(msg) {
@@ -17,6 +18,7 @@ const Input = createBehavior(
                 this.$error.textContent = msg
             }
             this.$error.style.display = ''
+            this.$input.setAttribute('aria-invalid', 'true')
             this.$node.classList.add(ERROR_CSS)
         },
         validated(event) {
