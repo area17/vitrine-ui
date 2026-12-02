@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Accordion: opened panels no longer stay `aria-hidden` when motion is reduced (transitions are skipped, state is applied directly), `transitionend` from content children is ignored, and item indexes come from DOM order so `index` is no longer required.
+
 ## [4.0.1] - 2026-02-12
 
 ### Added

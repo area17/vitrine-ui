@@ -24,7 +24,6 @@
                 id="{{ $label_id }}"
                 data-accordion-trigger
                 data-accordion-open="{{ $isOpen ? 'true' : 'false' }}"
-                data-accordion-index="{{ $index }}"
                 aria-expanded="{{ $isOpen ? 'true' : 'false' }}"
                 aria-controls="{{ $item_id }}">
             @if ($slotTrigger ?? false)

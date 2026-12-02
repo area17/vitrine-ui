@@ -1,6 +1,7 @@
 import { createBehavior } from '@area17/a17-behaviors'
 
 import { customEvents } from '../constants/customEvents'
+import { MOTION_REDUCE_MEDIA } from '../utils/motion'
 
 const TIMEOUT = 16
 
@@ -8,7 +9,8 @@ const Accordion = createBehavior(
     'Accordion',
     {
         getTriggerIndex(trigger) {
-            return trigger.getAttribute('data-Accordion-index')
+            // DOM order, so items work without a hand-written index
+            return String(Array.from(this.$triggers).indexOf(trigger))
         },
         triggerClose(index) {
             this.close(index)
@@ -61,8 +63,13 @@ const Accordion = createBehavior(
 
             activeContent.style.height = `${contentHeight}px`
 
+            // no transition when motion is reduced: transitionend would never fire
+            const reduce = MOTION_REDUCE_MEDIA.matches
+            if (reduce) activeContent.style.transition = 'none'
+
             setTimeout(() => {
                 activeContent.style.height = '0px'
+                if (reduce) this.finishTransition(activeContent)
             }, TIMEOUT)
 
             activeTrigger.setAttribute('aria-expanded', 'false')
@@ -80,6 +87,10 @@ const Accordion = createBehavior(
 
             activeContent.classList.remove('hidden')
             activeContent.removeAttribute('inert')
+            activeContent.setAttribute('aria-hidden', 'false')
+
+            const reduce = MOTION_REDUCE_MEDIA.matches
+            if (reduce) activeContent.style.transition = 'none'
 
             this.$node.dispatchEvent(
                 new CustomEvent(customEvents.ACCORDION_OPEN)
@@ -91,50 +102,53 @@ const Accordion = createBehavior(
                 activeContent.style.height = `${contentHeight}px`
                 activeTrigger.setAttribute('aria-expanded', 'true')
                 activeTrigger.setAttribute(`data-${this.name}-open`, 'true')
+                if (reduce) this.finishTransition(activeContent)
             }, TIMEOUT)
         },
 
         handleTransitionEnd(e) {
             e.stopPropagation()
 
-            if (e.currentTarget) {
-                if (e.currentTarget.clientHeight === 0) {
-                    e.currentTarget.classList.add('hidden')
+            // ignore transitions bubbling from the content (e.g. link hovers)
+            if (e.target !== e.currentTarget || e.propertyName !== 'height')
+                return
 
-                    let allClosed = true
-                    this.$triggers.forEach(($trigger) => {
-                        if ($trigger.getAttribute('aria-expanded') === 'true')
-                            allClosed = false
-                    })
+            this.finishTransition(e.currentTarget)
+        },
 
-                    if (allClosed) {
-                        this.$node.dispatchEvent(
-                            new CustomEvent(customEvents.ACCORDION_CLOSED)
-                        )
-                    }
-                } else {
-                    if (e.currentTarget.dataset.setFixedHeight === 'false') {
-                        e.currentTarget.style.height = 'auto'
-                    }
+        finishTransition(content) {
+            if (content.clientHeight === 0) {
+                content.classList.add('hidden')
 
-                    // set overflow unset after animation to avoid content to overflow while animating
-                    e.currentTarget.setAttribute('aria-hidden', 'false')
-                    e.currentTarget.setAttribute(
-                        `data-${this.name}-open`,
-                        'true'
-                    )
+                let allClosed = true
+                this.$triggers.forEach(($trigger) => {
+                    if ($trigger.getAttribute('aria-expanded') === 'true')
+                        allClosed = false
+                })
 
-                    if (this.scrollOnOpen) {
-                        this.$scrollElement.scrollTo({
-                            top: e.currentTarget.parentElement.offsetTop,
-                            behavior: 'smooth'
-                        })
-                    }
-
+                if (allClosed) {
                     this.$node.dispatchEvent(
-                        new CustomEvent(customEvents.ACCORDION_OPENED)
+                        new CustomEvent(customEvents.ACCORDION_CLOSED)
                     )
                 }
+            } else {
+                if (content.dataset.setFixedHeight === 'false') {
+                    content.style.height = 'auto'
+                }
+
+                content.setAttribute('aria-hidden', 'false')
+                content.setAttribute(`data-${this.name}-open`, 'true')
+
+                if (this.scrollOnOpen) {
+                    this.$scrollElement.scrollTo({
+                        top: content.parentElement.offsetTop,
+                        behavior: 'smooth'
+                    })
+                }
+
+                this.$node.dispatchEvent(
+                    new CustomEvent(customEvents.ACCORDION_OPENED)
+                )
             }
         }
     },
