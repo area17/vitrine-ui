@@ -2,8 +2,11 @@
 
 ## [Unreleased]
 
+## [4.0.2] - 2026-02-12
+
 ### Fixed
 
+- Datepicker: the trigger button has `aria-haspopup="dialog"` and an `aria-expanded` that follows the picker state.
 - Accordion: opened panels no longer stay `aria-hidden` when motion is reduced (transitions are skipped, state is applied directly), `transitionend` from content children is ignored, and item indexes come from DOM order so `index` is no longer required.
 
 ## [4.0.1] - 2026-02-12
