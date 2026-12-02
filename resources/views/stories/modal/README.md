@@ -15,10 +15,16 @@ The layout of the modal can be changed between a centered overlay or a side-reve
     Open Modal
 </button>
 
-<x-organisms.modal id="modalDemo" title="Modal Component Demo">
+<x-vui-modal id="modalDemo" title="Modal Component Demo">
     ...
-</x-organisms.modal>
+</x-vui-modal>
 ```
+
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Add a "Subscribe to the newsletter" modal opened by a primary `x-vui-button` with `data-modal-target="#newsletterModal"`. The modal is an `x-vui-modal` with `id="newsletterModal"`, the panel layout, and its own `h1` with `id="newsletterModal_title"`, `tabindex="-1"` and `data-Modal-initial-focus`. Inside, a short intro and an email field with a submit button. Do not add custom open/close JavaScript, the `Modal` behavior handles opening, focus trap, Escape and focus return.
 
 ### Opening
 

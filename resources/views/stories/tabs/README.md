@@ -22,6 +22,12 @@ In the example below, the `$tabNames` array will define the label text for each 
 </x-vui-tabs>
 ```
 
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Build a product details section with three tabs "Overview", "Specs" and "Shipping", using `x-vui-tabs` with `x-vui-tabs-panel` for each panel (same `name` on the tabs and every panel, first panel `selected`). Give the section a visible title at heading level 2. Loop over a `$panels` array for the content. Do not hand-write `role="tab"` markup, the component and its `Tabs` behavior handle it.
+
 ## Accessibility
 
 The markup and the JS behavior are based on https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/

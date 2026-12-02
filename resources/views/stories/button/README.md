@@ -34,6 +34,12 @@ Additional scoped slots are available to add extra markup before or after the la
 </x-vui-button>
 ```
 
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Add a call-to-action row under the hero with a primary "Book a demo" button linking to `/demo` and a secondary "Download the guide" button with an icon before the label (use an icon name that exists in the project's sprite). Use only `x-vui-button`, no raw `<a>`/`<button>` and no hardcoded Tailwind classes. The guide link opens an external PDF, so it needs `target="_blank"` and an `aria-label` ending in "Opens in a new tab.".
+
 ## Accessibility
 
 Buttons should always have an accessible name. For most buttons this will be the label text but for buttons without label text they should have an `aria-label` or `aria-labelledby` attribute.

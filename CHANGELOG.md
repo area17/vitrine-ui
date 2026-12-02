@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- `AI.md`: rules to give an AI assistant when building UI with Vitrine, and a "Prompt example" section in the READMEs of Button, Link, Modal and Tabs.
+
+### Fixed
+
+- Modal README: the usage example referenced `x-organisms.modal` instead of `x-vui-modal`.
+
 ## [4.0.0] - 2026-25-11
 
 ### Added

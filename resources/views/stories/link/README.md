@@ -22,6 +22,12 @@ Props: `href`, `icon`, `icon-position` (`before` or `after`, default `after`), `
 
 Any other attribute is passed through to the element. `disabled` is a native attribute so it only has an effect when the link renders as a `button` (no `href`).
 
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Build a "Related articles" footer list: each item is an `x-vui-link` with an `arrow-right-24` icon after the label, the first three use the primary variant, a final "See all articles" uses the secondary variant. One of the items points to an external site. Use only `x-vui-link`, no raw `<a>`, and make external links open in a new tab with an accessible name that says so.
+
 ## Accessibility
 
 Links should always have an accessible name. For most links this will be the label text but for links without label text they should have an `aria-label` or `aria-labelledby` attribute.
