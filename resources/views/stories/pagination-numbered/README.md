@@ -55,6 +55,12 @@ function toPaginationNumberedArr(LengthAwarePaginator $paginator): array
 }
 ```
 
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Add numbered pagination under the news list, using `x-vui-pagination-numbered` with `pages`, `currentPage` and `lastPage` built from a Laravel `LengthAwarePaginator` (with ellipsis for long lists). Cast the page numbers to integers. Do not write the previous/next markup or `aria-current` yourself.
+
 ## Accessibility
 
 The "Previous" and "Next" buttons include aria-label attributes to describe their function, ensuring they are accessible to screen readers. When these buttons are disabled, they should also include aria-disabled="true" to indicate their inactive state. Current page has aria-current="page" attribute.

@@ -58,6 +58,12 @@ _To display a simple image : please use the dedicated image component instead_
 </x-vui-media>
 ```
 
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Build an interview page header: a hero using `x-vui-media` with a background video (`background-video` with an mp4 source), a YouTube interview below it using `x-vui-media` with `video` (`id`, `type` => `youtube`, `autoplay` => false) and a poster `x-vui-image` in the slot, and a photo with a `caption`. Use `slotCaption` when the caption needs markup. Use `x-vui-media` only where there is a caption or video, `x-vui-image` for plain images.
+
 ## Accessibility
 
 It will generate figure element if a figcaption is present.

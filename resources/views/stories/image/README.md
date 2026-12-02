@@ -75,6 +75,12 @@ if (!function_exists('getImage')) {
 />
 ```
 
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Display the article cover image from a `$cover` array (`src`, `alt`) with `x-vui-image`, with a meaningful `alt` text. Add a `class` to control the aspect ratio and cover behavior using theme tokens only. If you also need a caption, use `x-vui-media` instead.
+
 ## Theming
 
 Theming can be achieved with the media.json theme file with `image` keys.

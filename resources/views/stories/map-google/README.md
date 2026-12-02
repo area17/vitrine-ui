@@ -12,3 +12,9 @@ It requires the `GOOGLE_MAPS_API_KEY` and `VITE_GOOGLE_MAPS_API_KEY` env variabl
     :lng="-73.9928989"
 />
 ```
+
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Add a location section to the contact page with a Google map centered on the office, latitude `48.8566` and longitude `2.3522`, using `x-vui-map-google` with `lat` and `lng`. Mention that the `GOOGLE_MAPS_API_KEY` and `VITE_GOOGLE_MAPS_API_KEY` env variables are required. Add a text version of the address next to the map, because the map alone is not accessible.

@@ -13,6 +13,12 @@ Each breadcrumb item can be either a link (when href or url is provided) or plai
 />
 ```
 
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Add a breadcrumb trail to the article page: Home > Blog > the current article title. Use `x-vui-breadcrumbs` with an `items` array of `text` and `href`, the current page has no `href`. Do not write the `nav`, `aria-label` or `aria-current` yourself, the component adds them.
+
 ### Accessibility
 
 The breadcrumb navigation is wrapped with an element that has the aria-label="breadcrumbs" attribute, ensuring it is announced correctly by screen readers. The last breadcrumb item is automatically marked with aria-current="page" to indicate the current page in the trail.

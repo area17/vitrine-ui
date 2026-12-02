@@ -15,6 +15,12 @@ Any additional attributes are merged with the component's existing attributes to
 />
 ```
 
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Add pagination under the search results, with a page select, using `x-vui-pagination` with `pages`, `currentPage`, `currentPageCount`, `lastPage` and `total` built from a Laravel paginator. Cast the page numbers to integers, and keep the previous/next `aria-label`s from the component.
+
 ## Accessibility
 
 The "Previous" and "Next" buttons include aria-label attributes to describe their function, ensuring they are accessible to screen readers. When these buttons are disabled, they should also include aria-disabled="true" to indicate their inactive state.

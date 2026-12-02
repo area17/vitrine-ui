@@ -12,6 +12,12 @@ Each dropdown item can be a simple text link or a more complex HTML structure, d
 />
 ```
 
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Add a "Sort by" dropdown to the listing page with the options "Newest", "Oldest" and "A-Z", each one a link to the same page with a `sort` query parameter. Use `x-vui-dropdown` with a `label` and an `aria-label`, and a `heading-level` that fits the page. Do not write custom keyboard handling, the component already supports arrows, Tab and Escape.
+
 ## Accessibility
 
 The component includes ARIA attributes like aria-label and supports keyboard navigation through arrow keys, Tab, and Escape.

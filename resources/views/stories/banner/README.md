@@ -23,6 +23,12 @@ Banner content is provided via a `slot`.
     </x-vui-banner>
 ```
 
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Add a site-wide announcement banner at the very top of the layout: "Registration for the autumn workshop is open" with a link to `/workshop`, built with `x-vui-banner`. Give it a stable `id` based on the message so changing the `id` brings it back for users who dismissed it, keep the close button, and set a `cookieTimeout`. Use the `--banner-height` CSS variable for the sticky header offset, no custom JavaScript.
+
 ## Theming
 
 ### Config

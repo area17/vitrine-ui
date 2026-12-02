@@ -43,3 +43,9 @@ $sources = [
     :sources="$sources ?? null"
 />
 ```
+
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Add a "View full size" button on the artwork page that opens a modal with the artwork in a zoomable viewer. Use `x-vui-modal` (with its own `h1`) containing `x-vui-image-zoom` and a `sources` array with the image `src`, or a IIIF object if the data has one. Use `x-vui-button` with `data-modal-target` as the trigger, and no custom zoom JavaScript.

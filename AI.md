@@ -14,4 +14,4 @@ Paste these rules at the start of your session with an AI assistant, then use th
 
 ## Components covered so far
 
-Button, Link, Modal, Tabs. The other components do not have prompt examples yet.
+Every component that has a story README: Accordion, Banner, Breadcrumbs, Button, Carousel, Datepicker, Dropdown, Heading, Icon, Image, Image zoom, Link, Map (Google and Mapbox), Media, Modal, Pagination (both), Tabs, Tag. Audio player, Card, Filters, Form, Video background and Wysiwyg have no story README yet, so no prompt example.

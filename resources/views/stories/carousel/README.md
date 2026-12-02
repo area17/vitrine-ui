@@ -35,6 +35,12 @@ Additionnal props are present to deactivate controls or pagination.
     />
 ```
 
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Build a "Featured projects" carousel from a `$projects` array. Create a small Blade component for one slide that takes an `item` prop, then use `x-vui-carousel` with `:items="$projects"` and `component="..."` pointing to it. Register the Swiper options under a named `configuration` in `window.A17.sliderConfigurations` (3 slides per view on desktop, 1 on mobile). Keep the default accessibility modules, and hide the controls only if the design asks for it.
+
 ## Accessibility
 
 Carousel is using A11y modules from Swiper JS by default.

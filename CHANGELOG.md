@@ -4,7 +4,7 @@
 
 ### Added
 
-- `AI.md`: rules to give an AI assistant when building UI with Vitrine, and a "Prompt example" section in the READMEs of Button, Link, Modal and Tabs.
+- `AI.md`: rules to give an AI assistant when building UI with Vitrine, and a "Prompt example" section in the READMEs of every component that has one (Accordion, Banner, Breadcrumbs, Button, Carousel, Datepicker, Dropdown, Heading, Icon, Image, Image zoom, Link, Maps, Media, Modal, Pagination, Tabs, Tag).
 
 ### Fixed
 

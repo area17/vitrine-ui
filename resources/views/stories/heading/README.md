@@ -9,3 +9,9 @@ This is important for accessibility because screen readers can use heading hiera
 ```html
 <x-vui-heading :level="2"> Some Heading Text </x-vui-heading>
 ```
+
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Build a landing page section with a title and three feature blocks, each with its own title. The section takes a `headingLevel` prop, the section title uses `x-vui-heading` with that level and the feature titles use `headingLevel + 1`, passed down to child components in the same way. Use `x-vui-heading` everywhere, no raw `<h2>`/`<h3>`, and choose the visual size with theme classes, not by changing the level.

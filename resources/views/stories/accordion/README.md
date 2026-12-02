@@ -20,6 +20,12 @@ The `accordion.item` renders text passed to the `title` prop, used in the button
 </x-vui-accordion>
 ```
 
+## Prompt example
+
+Copy into your AI assistant, together with the rules in `AI.md` at the root of the `area17/vitrine-ui` package:
+
+> Build an FAQ section with 5 questions from a `$faqs` array of `title` and `content`, using `x-vui-accordion` with one `x-vui-accordion-item` per question (pass `:index="$loop->index"`). Give the accordion a descriptive `a11yLabel` and make sure its heading level fits under the page's `h2`. Do not hand-write `aria-expanded` or the open/close JavaScript, the `Accordion` behavior handles it.
+
 ## Accessibility
 
 If using a `ul` around the accordion items it must be labelled by a heading element and if there's only one item in the accordion, both the `ul` and `li` need `role="presentation"`
