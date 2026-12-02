@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [4.0.1] - 2026-02-12
+
+### Added
+
+- `AI.md`: rules to give an AI assistant when building UI with Vitrine, and a "Prompt example" section in the READMEs of every component that has one (Accordion, Banner, Breadcrumbs, Button, Carousel, Datepicker, Dropdown, Heading, Icon, Image, Image zoom, Link, Maps, Media, Modal, Pagination, Tabs, Tag).
+
 ### Fixed
 
 - Forms : a control with an error is now `aria-invalid="true"` (input, textarea, select, upload; `Input.js` also sets and removes it when the validation state changes). Screen readers were not told the field was invalid.
@@ -14,13 +20,6 @@
 - Image zoom : the listener added on the modal was removed with the wrong event name (`Modal:open` instead of `Modal:opened`), so it stayed attached after `destroy()`. Both now use the `customEvents` constant.
 - Maps (Mapbox and Google) : a latitude or longitude of `0` is now accepted. It was rejected as invalid, so a map on the equator or the Greenwich meridian never displayed.
 - Map Mapbox : remove the hardcoded `id="map"` from the canvas, which duplicated with several maps on a page. The map receives the element, not the id.
-
-### Added
-
-- `AI.md`: rules to give an AI assistant when building UI with Vitrine, and a "Prompt example" section in the READMEs of every component that has one (Accordion, Banner, Breadcrumbs, Button, Carousel, Datepicker, Dropdown, Heading, Icon, Image, Image zoom, Link, Maps, Media, Modal, Pagination, Tabs, Tag).
-
-### Fixed
-
 - Modal README: the usage example referenced `x-organisms.modal` instead of `x-vui-modal`.
 
 ## [4.0.0] - 2026-25-11
