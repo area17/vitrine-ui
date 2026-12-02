@@ -107,6 +107,7 @@ return [
         'showing' => 'Affichage de :count sur :total éléments',
         'page_of' => 'Page :current sur :last',
         'num_of_total' => 'sur :last pages',
+        'page' => 'Page :page',
         'previous' => 'Page précédente',
         'next' => 'Page suivante',
     ],

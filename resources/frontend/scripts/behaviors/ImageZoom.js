@@ -1,5 +1,7 @@
 import { createBehavior } from '@area17/a17-behaviors'
 
+import { customEvents } from '../constants/customEvents'
+
 const ImageZoom = createBehavior(
     'ImageZoom',
     {
@@ -113,7 +115,7 @@ const ImageZoom = createBehavior(
 
                 if (modal) {
                     modal.addEventListener(
-                        'Modal:opened',
+                        customEvents.MODAL_NODE_OPENED,
                         this.initViewer,
                         false
                     )
@@ -151,7 +153,10 @@ const ImageZoom = createBehavior(
                 const modal = this.$node.closest('[data-behavior="Modal"]')
 
                 if (modal) {
-                    modal.removeEventListener('Modal:open', this.initViewer)
+                    modal.removeEventListener(
+                        customEvents.MODAL_NODE_OPENED,
+                        this.initViewer
+                    )
                 }
 
                 this.$node.removeEventListener(

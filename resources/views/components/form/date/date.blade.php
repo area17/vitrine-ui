@@ -10,11 +10,14 @@
 @php
     $behaviors[] = 'Input';
     $behaviors[] = $fuzzy ? 'DateInputFuzzy' : 'DateInput';
+
+    // `dataAttrs` is a list of attribute names ('data-DateRange-from'), rendered on the root element
+    $dataAttributes = array_fill_keys(preg_split('/\s+/', (string) $dataAttrs, -1, PREG_SPLIT_NO_EMPTY), true);
 @endphp
-<x-vui-form-field {{ $attributes->merge(['data-behavior' => $attributes->prepends(implode(' ', $behaviors))])->twMerge(Arr::toCssClasses([$ui('input', 'base')])) }}
-                  data-DatePicker-el="{{ $pickerID ? $pickerID : null }}"
+<x-vui-form-field data-DatePicker-el="{{ $pickerID ? $pickerID : null }}"
                   type="text"
                   aria-describedby="{{ implode(' ', $ariaDescribedBy) }}"
+                  {{ $attributes->merge($dataAttributes)->merge(['data-behavior' => $attributes->prepends(implode(' ', $behaviors))])->twMerge(Arr::toCssClasses([$ui('input', 'base')])) }}
                   :label="$label ?? ''"
                   :id="$id ? $id : $name"
                   :name="$name ?? null"
@@ -75,6 +78,6 @@
         <x-vui-datepicker class="{{ $ui('input', 'button') }}"
                           :target="$pickerID"
                           :minDate="$minDate"
-                          :minDate="$minDate" />
+                          :maxDate="$maxDate" />
     @endif
 </x-vui-form-field>

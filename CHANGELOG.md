@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Date range : the `from` and `to` inputs get the `data-DateRange-from` / `data-DateRange-to` attributes the behavior looks for. The date input did not render its `dataAttrs`, so `DateRange.js` threw at init. The date input renders them again (`dataAttrs` is a list of attribute names), and its picker now receives the `maxDate` (it was passed `minDate` twice).
+- Pagination : the numbered pagination page links showed the raw key `fe.pagination.page` as `aria-label`. The key (`Page :page`) is now defined in `en` and `fr`.
+- Image zoom : the listener added on the modal was removed with the wrong event name (`Modal:open` instead of `Modal:opened`), so it stayed attached after `destroy()`. Both now use the `customEvents` constant.
+- Maps (Mapbox and Google) : a latitude or longitude of `0` is now accepted. It was rejected as invalid, so a map on the equator or the Greenwich meridian never displayed.
+- Map Mapbox : remove the hardcoded `id="map"` from the canvas, which duplicated with several maps on a page. The map receives the element, not the id.
+
 ### Added
 
 - `AI.md`: rules to give an AI assistant when building UI with Vitrine, and a "Prompt example" section in the READMEs of every component that has one (Accordion, Banner, Breadcrumbs, Button, Carousel, Datepicker, Dropdown, Heading, Icon, Image, Image zoom, Link, Maps, Media, Modal, Pagination, Tabs, Tag).

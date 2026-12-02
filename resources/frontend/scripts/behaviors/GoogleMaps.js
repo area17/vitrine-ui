@@ -24,10 +24,13 @@ const GoogleMaps = createBehavior(
 
             this.$map
             this.$canvas = this.getChild('canvas')
-            this.lat = Number(this.options.lat)
-            this.lng = Number(this.options.lng)
+            // 0 is a valid coordinate, only a missing or non numeric value is not
+            const toCoordinate = (value) =>
+                value === undefined || value === '' ? NaN : Number(value)
+            this.lat = toCoordinate(this.options.lat)
+            this.lng = toCoordinate(this.options.lng)
 
-            if (!this.lat || !this.lng) {
+            if (!Number.isFinite(this.lat) || !Number.isFinite(this.lng)) {
                 console.warn('invalid lat and/or lng props')
                 return
             }

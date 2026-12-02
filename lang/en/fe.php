@@ -107,6 +107,7 @@ return [
         'showing' => 'Showing :count of :total items',
         'page_of' => 'Page :current of :last',
         'num_of_total' => 'of :last pages',
+        'page' => 'Page :page',
         'previous' => 'Previous page',
         'next' => 'Next page',
     ],
