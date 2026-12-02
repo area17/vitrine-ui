@@ -44,7 +44,7 @@
         "@area17/a17-tailwind-plugins": "^5.0.0",
         "body-scroll-lock-upgrade": "1.x",
         "focus-trap": "7.x",
-        "swiper": "11.x",
+        "swiper": "^12.1.2",
         "tailwindcss": "^4.0.0"
     },
     "authors": [
