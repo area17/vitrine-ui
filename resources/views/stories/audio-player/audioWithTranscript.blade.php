@@ -21,16 +21,13 @@
                         :sources="$sources ?? null" />
 
     @if ($transcript)
-        {{-- <x-molecules.accordion>
-        <x-molecules.accordion.item
-            title="Transcript"
-            :index="0"
-            :set-fixed-height="false"
-        >
-            <x-vui-wysiwyg>
-                {!! $transcript !!}
-            </x-vui-wysiwyg>
-        </x-molecules.accordion.item>
-    </x-molecules.accordion> --}}
+        <x-vui-accordion a11y-label="Transcript">
+            <x-vui-accordion-item title="Transcript"
+                                  :index="0"
+                                  :set-fixed-height="false">
+                {{-- trusted story data --}}
+                <x-vui-wysiwyg>{!! $transcript !!}</x-vui-wysiwyg>
+            </x-vui-accordion-item>
+        </x-vui-accordion>
     @endif
 </div>
