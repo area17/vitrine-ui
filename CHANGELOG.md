@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Accordion: no more empty heading when `a11yLabel` is not set. The off-screen heading and the list's `aria-labelledby` are only rendered when a label is provided. The Storybook story now passes `a11yLabel`, `headingLevel`, `scrollOnOpen` and `exclusive` to the component.
+
 ## [4.1.0] - 2026-02-12
 
 ### Updated
