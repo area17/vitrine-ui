@@ -103,7 +103,10 @@
 
 <div class="container pt-32 md:pt-64">
     <div class="w-cols-6 md:w-cols-12">
-        <x-vui-accordion>
+        <x-vui-accordion :a11yLabel="$a11yLabel"
+                         :headingLevel="$headingLevel"
+                         :scrollOnOpen="$scrollOnOpen"
+                         :exclusive="$exclusive">
             @foreach ($items as $item)
                 <x-vui-accordion-item :title="$itemTitle ?? null"
                                       :index="$loop->index"
